@@ -1,0 +1,226 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+   min-height: 430px;
+   min-width: 950px;
+   overflow: hidden;
+}
+
+#boss{
+    width: 282px;
+    height: 600px;
+    background-image: url(../img/boss.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    top: -800px;
+    left: -500px;
+}
+
+#boss.animated{
+    transition: top 4s cubic-bezier(0.35, 0.83, 0.97, 1.36);
+}
+
+#jimmy{
+    width: 114px;
+    height: 150px;
+    background-image: url(../img/character1.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    top: 450px;
+    left: 800px;
+}
+
+.wrapper{
+    background-image: url(../img/background.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 100vh;
+}
+
+#gun{
+    width: 70px;
+    height: 30px;
+    background-image: url(../img/gun.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    top: 90px;
+    left: 90px;
+}
+
+#bullet{
+    width: 20px;
+    height: 20px;
+    background-image: url(../img/bullet.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    top: 1px;
+    left: 0px;
+}
+
+#alien{
+    width: 114px;
+    height: 155px;
+    background-image: url(../img/enemy_1.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    top: 710px;
+    left: -200px;
+}
+
+#slime{
+    width: 231px;
+    height: 155px;
+    background-image: url(../img/enemy_2.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    top: 710px;
+    left: -400px;
+}
+
+#slime.small{
+    width: 60px;
+    height: 40px;
+}
+
+#hpContainer{
+    display: flex;
+    justify-content: left;
+    position: absolute;
+    padding: 10px;
+    gap: 10px;
+}
+
+.hp-heart{
+    width: 53px;
+    height: 60px;
+    background-image: url(../img/heart.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.half-heart{
+    width: 26px;
+}
+
+#shield{
+    width: 140px;
+    height: 169px;
+    background-image: url(../img/shield.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    opacity: 50%;
+    left: -10px;
+    top: -3px;
+}
+
+#heartBonus{
+    width: 31px;
+    height: 35px;
+    background-image: url(../img/heart.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    left: -600px;
+    top: 0px;
+}
+
+#shieldBonus{
+    width: 31px;
+    height: 35px;
+    background-image: url(../img/shield_icon.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    left: -1200px;
+    top: 0px;
+}
+
+#gameOver{
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#count_wrapper{
+    display: flex;
+    justify-content: center;
+}
+
+#count{
+    width: 100px;
+    height: 50px;
+    top: 400px;
+    left: 600px;
+    font-size: 50px;
+    font-family: font;
+}
+
+#gameOver img{
+    width: 50%;
+}
+
+.hidden{
+    visibility: hidden;
+}
+
+#headRay{
+    height: 3px;
+    width: 3px;
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    background-color: rgb(255, 255, 0);
+    box-shadow: 0px 0px 20px 10px rgb(255, 255, 0);
+    transform: rotate(0deg);
+    transform-origin: top right;
+}
+
+.asteroid{
+    width: 200px;
+    height: 411px;
+    background-image: url(../img/super_duper_asteroid.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    left: -500px;
+    top: -500px;
+}
+
+#asteroidRay{
+    opacity: 0.8;
+    border-radius: 15px;
+    z-index: 2;
+    height: 8px;
+    width: 40px;
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    background-color: rgb(255, 0, 0);
+    box-shadow: 0px 0px 20px 10px rgb(255, 0, 0);
+}
+
+.mark{
+    width: 200px;
+    height: 100px;
+    position: absolute;
+    left: 500px;
+    top: 500px;
+    border-radius: 50%;
+    background-color: red;
+    opacity: 0.5;
+}
