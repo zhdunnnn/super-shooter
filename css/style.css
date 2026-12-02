@@ -218,8 +218,8 @@ body{
     width: 200px;
     height: 100px;
     position: absolute;
-    left: 500px;
-    top: 500px;
+    left: -500px;
+    top: -500px;
     border-radius: 50%;
     background-color: red;
     opacity: 0.5;
