@@ -114,7 +114,8 @@ const BOSS_LASER_DELTA_X = 161;
 const BOSS_LASER_DELTA_Y = 44;
 
 const ASTEROID_WIDTH = 200;
-const ASTEROID_HEIGHT = 411;
+const ASTEROID_HEIGHT = 430;
+const ASTEROID_FALL_SPEED = 8;
 
 const JIMMY_SHIELD_COULDOWN = 3; //sec
 const BONUS_SHIELD_COULDOWN = 7; //sec
@@ -445,20 +446,81 @@ function asteroidAttack() {
       return;
     }
 
+  const asteroids = currentBossAttack.params.asteroids;
+  asteroids.forEach((asteroid, index) => {
+    if (!asteroid || asteroid.isLanded) {
+      return;
+    }
+
+    asteroid.y = Math.min(asteroid.targetY, asteroid.y + ASTEROID_FALL_SPEED);
+    asteroidsElements[index].style.left = asteroid.x + "px";
+    asteroidsElements[index].style.top = asteroid.y + "px";
+
+    const isJimmyHit = checkIntersections({
+      x: jimmyObject.x,
+      y: jimmyObject.y,
+      width: JIMMY_WIDTH,
+      height: JIMMY_HEIGHT
+    }, {
+      x: asteroid.x,
+      y: asteroid.y,
+      width: ASTEROID_WIDTH,
+      height: ASTEROID_HEIGHT
+    });
+
+    if (isJimmyHit && !jimmyObject.coolDown) {
+      jimmyObject.health -= 30;
+      updateHearts();
+      addShield(JIMMY_SHIELD_COULDOWN);
+    }
+
+    if (asteroid.y === asteroid.targetY) {
+      asteroid.isLanded = true;
+    }
+  });
+
+  if (currentBossAttack.params.isRayRetracting) {
+    const retraction = Math.min(5, asteroidRayObject.height - 8);
+    asteroidRayObject.height -= retraction;
+    asteroidRayObject.y += retraction;
+    asteroidRayElement.style.height = asteroidRayObject.height + "px";
+    asteroidRayElement.style.top = asteroidRayObject.y + "px";
+
+    if (asteroidRayObject.height <= 8) {
+      asteroidRayElement.style.left = "-100px";
+      asteroidRayElement.style.top = "-100px";
+      asteroidRayElement.style.height = "0px";
+      asteroidsElements.forEach((asteroidElement) => {
+        asteroidElement.style.left = "-500px";
+        asteroidElement.style.top = "-500px";
+      });
+      dangerMarkElements.forEach((markElement) => {
+        markElement.style.left = "-500px";
+        markElement.style.top = "-500px";
+      });
+      finishBossAttack();
+    }
+    return;
+  }
+
+  if (asteroids.length === asteroidsElements.length && asteroids.every((asteroid) => asteroid && asteroid.isLanded)) {
+    currentBossAttack.params.isRayRetracting = true;
+  }
 
 }
 
 function initAsteroid(index) {
+  const x = jimmyObject.x + JIMMY_WIDTH / 2 - ASTEROID_WIDTH / 2;
+  const markY = jimmyObject.baseLevel + JIMMY_HEIGHT - 50;
+
   currentBossAttack.params.asteroids[index] = {
-    x: jimmyObject.x + JIMMY_WIDTH / 2 - ASTEROID_WIDTH / 2,
-    y: -500
-  };
-  dangerMarkElements[index].style.top = jimmyObject.baseLevel + JIMMY_HEIGHT - 50 + "px";
-  dangerMarkElements[index].style.left = currentBossAttack.params.asteroids[index].x + "px";
-
-
-// move asteroid above the mark
-// add asteroid to attack params
+    x,
+    y: -ASTEROID_HEIGHT,
+    targetY: markY + dangerMarkElements[index].offsetHeight / 2 - ASTEROID_HEIGHT,
+    isLanded: false
+  };  
+  dangerMarkElements[index].style.top = markY + "px";
+  dangerMarkElements[index].style.left = x + "px";
 }
 
 
