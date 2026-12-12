@@ -192,8 +192,8 @@ body{
 
 .asteroid{
     width: 200px;
-    height: 411px;
-    background-image: url(../img/super_duper_asteroid.png);
+    height: 430px;
+    background-image: url(../img/asteroid.png);
     background-repeat: no-repeat;
     background-size: cover;
     position: absolute;

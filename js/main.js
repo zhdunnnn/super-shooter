@@ -181,9 +181,9 @@ function setBaseLevels() {
 window.addEventListener("resize", setBaseLevels);
 
 body.addEventListener("keydown", (event) => {
-  if (event.code == 'KeyS') {
-    clearInterval(intervalTimer)
-  }
+//  if (event.code == 'KeyS') {
+//    clearInterval(intervalTimer)
+//  }
   if (
     event.code !== buttons.A &&
     event.code !== buttons.D &&
@@ -436,19 +436,25 @@ function asteroidAttack() {
   // starting the asteroids
   if (!currentBossAttack.params.isAsteroidInitialised) {
       currentBossAttack.params.asteroids = [];
-      initAsteroid();
+      setTimeout(() => {initAsteroid(0)}, 1000);
+      setTimeout(() => {initAsteroid(1)}, 2000);
+      setTimeout(() => {initAsteroid(2)}, 3000);
+      setTimeout(() => {initAsteroid(3)}, 4000);
+      setTimeout(() => {initAsteroid(4)}, 5000);
       currentBossAttack.params.isAsteroidInitialised = true;
       return;
     }
+
+
 }
 
-function initAsteroid() {
-  currentBossAttack.params.asteroids[0] = {
+function initAsteroid(index) {
+  currentBossAttack.params.asteroids[index] = {
     x: jimmyObject.x + JIMMY_WIDTH / 2 - ASTEROID_WIDTH / 2,
     y: -500
   };
-  dangerMarkElements[0].style.top = jimmyObject.y + JIMMY_HEIGHT - 50 + "px";
-  dangerMarkElements[0].style.left = currentBossAttack.params.asteroids[0].x + "px";
+  dangerMarkElements[index].style.top = jimmyObject.baseLevel + JIMMY_HEIGHT - 50 + "px";
+  dangerMarkElements[index].style.left = currentBossAttack.params.asteroids[index].x + "px";
 
 
 // move asteroid above the mark
@@ -457,7 +463,7 @@ function initAsteroid() {
 
 
 // TODO ADD BOSS DAMAGE
-// TODO ADD A BOSS HEALTHBAR 
+// TODO ADD A BOSS HEALTH BAR 
 
 //LOCAL(asteroid)
   //TODO SHOOT AT JIMMYS X COORDS
