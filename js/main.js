@@ -10,7 +10,8 @@ const buttons = {
 
 const bossAttackType = {
   LASER: 'laser',
-  ASTEROID: 'asteroid'
+  ASTEROID: 'asteroid',
+  FIRE: 'fire'
 }
 
 const pressed = {
@@ -112,6 +113,9 @@ const BOSS_HEIGHT = 600;
 const BOSS_WIDTH = 282;
 const BOSS_LASER_DELTA_X = 161;
 const BOSS_LASER_DELTA_Y = 44;
+const BOSS_FIRE_JUMP_HEIGHT = 280;
+const BOSS_FIRE_JUMP_DURATION = 550;
+const BOSS_FIRE_GLOW_DURATION = 750;
 
 const ASTEROID_WIDTH = 200;
 const ASTEROID_HEIGHT = 430;
@@ -142,6 +146,7 @@ const shieldBonusElement = document.getElementById("shieldBonus");
 const heartBonusElement = document.getElementById("heartBonus");
 const bossElement = document.getElementById("boss");
 const rayElement = document.getElementById("headRay");
+const fireAttackGlowElement = document.getElementById("fireAttackGlow");
 const countElement = document.getElementById("count");
 const asteroidRayElement = document.getElementById("asteroidRay");
 
@@ -284,8 +289,9 @@ function startAttack(timeOut) {
   const attackPause = timeOut || randomIntFromInterval(500,1500);
   let now = new Date();
   currentBossAttack.startTime = now.getTime() + attackPause;
-  currentBossAttack.type = bossAttackType.ASTEROID;
-  //TODO MAKE RANDOM ATTACK
+  const attackTypes = [/*bossAttackType.ASTEROID,*/ bossAttackType.FIRE,/* bossAttackType.LASER*/];
+  currentBossAttack.type = attackTypes[randomIntFromInterval(0, attackTypes.length - 1)];
+  console.log('lozhka', attackPause, currentBossAttack.type)
 }
 
 function processAttacks() {
@@ -305,9 +311,61 @@ function processAttacks() {
         asteroidAttack();
         break;
 
+      case bossAttackType.FIRE:
+        fireAttack();
+        break;
+
       default:
         break;
      }
+  }
+}
+
+function fireAttack() {
+  const now = Date.now();
+
+  if (!currentBossAttack.isStarted) {
+    currentBossAttack.isStarted = true;
+    currentBossAttack.params = {
+      startTime: now,
+      isReturning: false,
+      isLanded: false,
+      glowStartTime: 0
+    };
+    bossElement.style.transition = `top ${BOSS_FIRE_JUMP_DURATION}ms ease-in-out`;
+    bossObject.y = innerHeight - BOSS_HEIGHT - 50 - BOSS_FIRE_JUMP_HEIGHT;
+    bossElement.style.top = bossObject.y + "px";
+    return;
+  }
+
+  const elapsed = now - currentBossAttack.params.startTime;
+
+  if (elapsed >= BOSS_FIRE_JUMP_DURATION && !currentBossAttack.params.isReturning) {
+    currentBossAttack.params.isReturning = true;
+    bossObject.y = innerHeight - BOSS_HEIGHT - 50;
+    bossElement.style.top = bossObject.y + "px";
+  }
+
+  if (elapsed >= BOSS_FIRE_JUMP_DURATION * 2 && !currentBossAttack.params.isLanded) {
+    currentBossAttack.params.isLanded = true;
+    currentBossAttack.params.glowStartTime = now;
+    fireAttackGlowElement.classList.remove("hidden");
+  }
+
+  if (!currentBossAttack.params.isLanded) {
+    return;
+  }
+
+  if (!jimmyObject.isInJump && !jimmyObject.coolDown) {
+    jimmyObject.health -= 10;
+    updateHearts();
+    addShield(JIMMY_SHIELD_COULDOWN);
+  }
+
+  if (now - currentBossAttack.params.glowStartTime >= BOSS_FIRE_GLOW_DURATION) {
+    fireAttackGlowElement.classList.add("hidden");
+    bossElement.style.transition = "";
+    finishBossAttack();
   }
 }
 
